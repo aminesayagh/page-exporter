@@ -3,13 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "export": "node export.mjs fixture out --layout-key=name --force",
-    "check": "npm run export && node check.mjs"
+    "generate": "node example/make-config.cjs example/config.json && node trial-mitosis/generate.cjs example/config.json example/generated",
+    "check": "node example/validate.mjs"
   },
   "devDependencies": {
     "@unhead/vue": "^3.5.4",
     "@vitejs/plugin-vue": "^6.0.11",
-    "magicast": "^0.5.5",
     "pinia": "^4.1.0",
     "playwright-core": "^1.65.1",
     "vite": "^8.4.0",
