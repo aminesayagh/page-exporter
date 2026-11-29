@@ -3,13 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "export": "node export.mjs fixture out --layout-key=name --force",
-    "check": "npm run export && node check.mjs"
+    "generate": "node trial-mitosis/complex/make-config.cjs trial-mitosis/complex/config.json && node trial-mitosis/generate.cjs trial-mitosis/complex/config.json trial-mitosis/site-complex",
+    "check": "node trial-mitosis/validate-complex.mjs"
   },
   "devDependencies": {
     "@unhead/vue": "^3.5.4",
     "@vitejs/plugin-vue": "^6.0.11",
-    "magicast": "^0.5.5",
     "pinia": "^4.1.0",
     "playwright-core": "^1.65.1",
     "vite": "^8.4.0",

@@ -1,0 +1,2295 @@
+{
+ "pages": {
+  "index": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "HomePage",
+   "imports": [
+    {
+     "imports": {
+      "Hero": "default"
+     },
+     "path": "@/components/sections/Hero.vue"
+    },
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "useHead": "useHead"
+     },
+     "path": "@unhead/vue"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "Hero",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "Hero",
+        "title": "Say \"hi\" & <welcome>"
+       },
+       "bindings": {
+        "count": {
+         "code": "3",
+         "type": "single",
+         "bindingType": "expression"
+        },
+        "dark": {
+         "code": "true",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText",
+        "text": "First block"
+       },
+       "bindings": {},
+       "children": []
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText",
+        "text": "Second block"
+       },
+       "bindings": {},
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'home' })\nuseHead({ title: 'Home', meta: [{ name: 'description', content: 'Welcome to the shop' }] })"
+    }
+   }
+  },
+  "about": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "AboutPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "useHead": "useHead"
+     },
+     "path": "@unhead/vue"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "div",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "narrow"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText",
+        "text": "About us"
+       },
+       "bindings": {},
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'about', alias: ['/about-us'] })\nuseHead({ title: 'About' })"
+    }
+   }
+  },
+  "contact": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "ContactPage",
+   "imports": [
+    {
+     "imports": {
+      "Hero": "default"
+     },
+     "path": "@/components/sections/Hero.vue"
+    },
+    {
+     "imports": {
+      "ContactForm": "default"
+     },
+     "path": "@/components/forms/ContactForm.vue"
+    },
+    {
+     "imports": {
+      "useHead": "useHead"
+     },
+     "path": "@unhead/vue"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "Hero",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "Hero",
+        "title": "Contact us"
+       },
+       "bindings": {
+        "count": {
+         "code": "1",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "ContactForm",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "ContactForm",
+        "category": "forms"
+       },
+       "bindings": {
+        "fields": {
+         "code": "[{ name: 'email', required: true }, { name: 'message', required: false }]",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'contact' })\nuseHead({ title: 'Contact' })"
+    }
+   }
+  },
+  "empty": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "EmptyPage",
+   "imports": [],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'empty' })"
+    }
+   }
+  },
+  "product/[id]": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "ProductPage",
+   "imports": [
+    {
+     "imports": {
+      "ProductDetail": "default"
+     },
+     "path": "@/components/sections/ProductDetail.vue"
+    },
+    {
+     "imports": {
+      "useRoute": "useRoute"
+     },
+     "path": "vue-router"
+    },
+    {
+     "imports": {
+      "useProductTitle": "useProductTitle"
+     },
+     "path": "@/composables/page"
+    },
+    {
+     "imports": {
+      "useHead": "useHead"
+     },
+     "path": "@unhead/vue"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "ProductDetail",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "ProductDetail",
+        "currency": "EUR"
+       },
+       "bindings": {
+        "productId": {
+         "code": "route.params.id",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'product' })\nconst route = useRoute()\nconst productTitle = useProductTitle()\nuseHead({ title: productTitle })"
+    }
+   }
+  },
+  "[id]": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "EntityPage",
+   "imports": [
+    {
+     "imports": {
+      "ProductDetail": "default"
+     },
+     "path": "@/components/sections/ProductDetail.vue"
+    },
+    {
+     "imports": {
+      "Hero": "default"
+     },
+     "path": "@/components/sections/Hero.vue"
+    },
+    {
+     "imports": {
+      "Listing": "default"
+     },
+     "path": "@/components/sections/Listing.vue"
+    },
+    {
+     "imports": {
+      "useRoute": "useRoute"
+     },
+     "path": "vue-router"
+    },
+    {
+     "imports": {
+      "useEntityType": "useEntityType"
+     },
+     "path": "@/composables/page"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "entityType === 'product'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "ProductDetail",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "ProductDetail",
+          "currency": "EUR"
+         },
+         "bindings": {
+          "productId": {
+           "code": "route.params.id",
+           "type": "single",
+           "bindingType": "expression"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "entityType === 'category'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "Hero",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "Hero",
+          "title": "Category"
+         },
+         "bindings": {
+          "count": {
+           "code": "0",
+           "type": "single",
+           "bindingType": "expression"
+          }
+         },
+         "children": []
+        }
+       ]
+      },
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "Listing",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "Listing"
+         },
+         "bindings": {
+          "sort": {
+           "code": "route.query.sort",
+           "type": "single",
+           "bindingType": "expression"
+          },
+          "of": {
+           "code": "route.params.id",
+           "type": "single",
+           "bindingType": "expression"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'entity' })\nconst route = useRoute()\nconst entityType = useEntityType()"
+    }
+   }
+  },
+  "black-friday": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "BlackFridayPage",
+   "imports": [
+    {
+     "imports": {
+      "Hero": "default"
+     },
+     "path": "@/components/sections/Hero.vue"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "Hero",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "Hero",
+        "title": "Black Friday"
+       },
+       "bindings": {
+        "count": {
+         "code": "99",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'black-friday' })"
+    }
+   }
+  },
+  "c/[category]/[id]": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "InCategoryPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "ProductDetail": "default"
+     },
+     "path": "@/components/sections/ProductDetail.vue"
+    },
+    {
+     "imports": {
+      "useRoute": "useRoute"
+     },
+     "path": "vue-router"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText"
+       },
+       "bindings": {
+        "text": {
+         "code": "route.params.category",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "ProductDetail",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "ProductDetail",
+        "currency": "USD"
+       },
+       "bindings": {
+        "productId": {
+         "code": "route.params.id",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'in-category' })\nconst route = useRoute()"
+    }
+   }
+  },
+  "i/[lang]/[id]": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "IntlPage",
+   "imports": [
+    {
+     "imports": {
+      "ProductDetail": "default"
+     },
+     "path": "@/components/sections/ProductDetail.vue"
+    },
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "Hero": "default"
+     },
+     "path": "@/components/sections/Hero.vue"
+    },
+    {
+     "imports": {
+      "useRoute": "useRoute"
+     },
+     "path": "vue-router"
+    },
+    {
+     "imports": {
+      "useLangType": "useLangType"
+     },
+     "path": "@/composables/page"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "langType === 'en-product'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "ProductDetail",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "ProductDetail",
+          "currency": "USD"
+         },
+         "bindings": {
+          "productId": {
+           "code": "route.params.id",
+           "type": "single",
+           "bindingType": "expression"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "langType === 'fr-product'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "ProductDetail",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "ProductDetail",
+          "currency": "EUR"
+         },
+         "bindings": {
+          "productId": {
+           "code": "route.params.id",
+           "type": "single",
+           "bindingType": "expression"
+          }
+         },
+         "children": []
+        }
+       ]
+      },
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "RichText",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "RichText",
+          "text": "Livraison"
+         },
+         "bindings": {},
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "langType === 'en-category' || langType === 'fr-category'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "Hero",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "Hero",
+          "title": "List"
+         },
+         "bindings": {
+          "count": {
+           "code": "2",
+           "type": "single",
+           "bindingType": "expression"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'intl' })\nconst route = useRoute()\nconst langType = useLangType()"
+    }
+   }
+  },
+  "docs/[...path]": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "DocsPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "useRoute": "useRoute"
+     },
+     "path": "vue-router"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText"
+       },
+       "bindings": {
+        "text": {
+         "code": "route.params.path",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'docs' })\nconst route = useRoute()"
+    }
+   }
+  },
+  "blog/[[page]]": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "BlogPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "useRoute": "useRoute"
+     },
+     "path": "vue-router"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText"
+       },
+       "bindings": {
+        "text": {
+         "code": "route.params.page",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'blog' })\nconst route = useRoute()"
+    }
+   }
+  },
+  "search": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "SearchPage",
+   "imports": [
+    {
+     "imports": {
+      "Listing": "default"
+     },
+     "path": "@/components/sections/Listing.vue"
+    },
+    {
+     "imports": {
+      "useRoute": "useRoute"
+     },
+     "path": "vue-router"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "Listing",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "Listing",
+        "of": "all"
+       },
+       "bindings": {
+        "sort": {
+         "code": "route.query.sort",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'search' })\nconst route = useRoute()"
+    }
+   }
+  },
+  "account": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "AccountShellPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText",
+        "text": "Account menu"
+       },
+       "bindings": {},
+       "children": []
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "RouterView",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {},
+     "children": []
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": ""
+    }
+   }
+  },
+  "account/index": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "AccountPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText",
+        "text": "Account home"
+       },
+       "bindings": {},
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'account' })"
+    }
+   }
+  },
+  "account/orders": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "OrdersPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText",
+        "text": "Orders"
+       },
+       "bindings": {},
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'orders' })"
+    }
+   }
+  },
+  "hello": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "HelloPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "Hero": "default"
+     },
+     "path": "@/components/sections/Hero.vue"
+    },
+    {
+     "imports": {
+      "useLocale": "useLocale"
+     },
+     "path": "@/composables/page"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "locale === 'en'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "RichText",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "RichText",
+          "text": "Hello"
+         },
+         "bindings": {},
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "locale === 'fr'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "RichText",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "RichText",
+          "text": "Bonjour"
+         },
+         "bindings": {},
+         "children": []
+        }
+       ]
+      },
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "Hero",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "Hero",
+          "title": "FR"
+         },
+         "bindings": {
+          "count": {
+           "code": "1",
+           "type": "single",
+           "bindingType": "expression"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'hello' })\nconst locale = useLocale()"
+    }
+   }
+  },
+  "hello-shared": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "HelloSharedPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "Hero": "default"
+     },
+     "path": "@/components/sections/Hero.vue"
+    },
+    {
+     "imports": {
+      "useLocale": "useLocale"
+     },
+     "path": "@/composables/page"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText"
+       },
+       "bindings": {
+        "text": {
+         "code": "locale === 'fr' ? 'Bonjour' : 'Hello'",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "locale === 'fr'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "Hero",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "Hero",
+          "title": "FR"
+         },
+         "bindings": {
+          "count": {
+           "code": "1",
+           "type": "single",
+           "bindingType": "expression"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'hello-shared' })\nconst locale = useLocale()"
+    }
+   }
+  },
+  "dashboard": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "DashboardPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "Hero": "default"
+     },
+     "path": "@/components/sections/Hero.vue"
+    },
+    {
+     "imports": {
+      "useRole": "useRole"
+     },
+     "path": "@/composables/page"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "role === 'guest'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "RichText",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "RichText",
+          "text": "Please log in"
+         },
+         "bindings": {},
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "role === 'admin'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "Hero",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "Hero",
+          "title": "Admin"
+         },
+         "bindings": {
+          "count": {
+           "code": "7",
+           "type": "single",
+           "bindingType": "expression"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'dashboard' })\nconst role = useRole()"
+    }
+   }
+  },
+  "device": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "DevicePage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "useDevice": "useDevice"
+     },
+     "path": "@/composables/page"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "device === 'desktop'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "RichText",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "RichText",
+          "text": "Desktop"
+         },
+         "bindings": {},
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "device === 'mobile'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "RichText",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "RichText",
+          "text": "Mobile"
+         },
+         "bindings": {},
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'device' })\nconst device = useDevice()"
+    }
+   }
+  },
+  "test": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "AbPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "useExperiment": "useExperiment"
+     },
+     "path": "@/composables/page"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "experiment === 'a'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "RichText",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "RichText",
+          "text": "A"
+         },
+         "bindings": {},
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "Show",
+     "meta": {},
+     "scope": {},
+     "properties": {},
+     "bindings": {
+      "when": {
+       "code": "experiment === 'b'",
+       "type": "single",
+       "bindingType": "expression"
+      }
+     },
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "section",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "class": "component"
+       },
+       "bindings": {},
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "RichText",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "RichText",
+          "text": "B"
+         },
+         "bindings": {},
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'ab' })\nconst experiment = useExperiment()"
+    }
+   }
+  },
+  "live": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "LivePage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText",
+        "text": "From API"
+       },
+       "bindings": {},
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'live' })"
+    }
+   }
+  },
+  "widgets": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "WidgetsPage",
+   "imports": [
+    {
+     "imports": {
+      "PriceTable": "default"
+     },
+     "path": "@/components/sections/PriceTable.vue"
+    },
+    {
+     "imports": {
+      "TwoColumns": "default"
+     },
+     "path": "@/components/sections/TwoColumns.vue"
+    },
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "Hero": "default"
+     },
+     "path": "@/components/sections/Hero.vue"
+    },
+    {
+     "imports": {
+      "formatPrice": "formatPrice"
+     },
+     "path": "@/lib/widgets"
+    },
+    {
+     "imports": {
+      "Badge": "Badge"
+     },
+     "path": "@/lib/widgets"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "PriceTable",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "PriceTable"
+       },
+       "bindings": {
+        "format": {
+         "code": "formatPrice",
+         "type": "single",
+         "bindingType": "expression"
+        },
+        "badge": {
+         "code": "Badge",
+         "type": "single",
+         "bindingType": "expression"
+        },
+        "prices": {
+         "code": "[1, 2.5]",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "TwoColumns",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "TwoColumns"
+       },
+       "bindings": {
+        "gap": {
+         "code": "4",
+         "type": "single",
+         "bindingType": "expression"
+        }
+       },
+       "children": [
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "RichText",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "RichText",
+          "text": "left"
+         },
+         "bindings": {},
+         "children": []
+        },
+        {
+         "@type": "@builder.io/mitosis/node",
+         "name": "Hero",
+         "meta": {},
+         "scope": {},
+         "properties": {
+          "id": "Hero",
+          "title": "right"
+         },
+         "bindings": {
+          "count": {
+           "code": "5",
+           "type": "single",
+           "bindingType": "expression"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'widgets' })"
+    }
+   }
+  },
+  "tricky": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "TrickyPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText",
+        "text": "\"double\" 'single' & <b> {{ 1 + 1 }} `tick` ${x} \\ é 漢\nline2"
+       },
+       "bindings": {},
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'tricky' })"
+    }
+   }
+  },
+  "[...path]": {
+   "@type": "@builder.io/mitosis/component",
+   "name": "NotFoundPage",
+   "imports": [
+    {
+     "imports": {
+      "RichText": "default"
+     },
+     "path": "@/components/sections/RichText.vue"
+    },
+    {
+     "imports": {
+      "useHead": "useHead"
+     },
+     "path": "@unhead/vue"
+    }
+   ],
+   "exports": {},
+   "inputs": [],
+   "meta": {},
+   "refs": {},
+   "state": {},
+   "children": [
+    {
+     "@type": "@builder.io/mitosis/node",
+     "name": "section",
+     "meta": {},
+     "scope": {},
+     "properties": {
+      "class": "component"
+     },
+     "bindings": {},
+     "children": [
+      {
+       "@type": "@builder.io/mitosis/node",
+       "name": "RichText",
+       "meta": {},
+       "scope": {},
+       "properties": {
+        "id": "RichText",
+        "text": "Page not found"
+       },
+       "bindings": {},
+       "children": []
+      }
+     ]
+    }
+   ],
+   "subComponents": [],
+   "context": {
+    "get": {},
+    "set": {}
+   },
+   "hooks": {
+    "onMount": [],
+    "onEvent": [],
+    "preComponent": {
+     "code": "definePage({ name: 'not-found' })\nuseHead({ title: 'Not found' })"
+    }
+   }
+  }
+ }
+}
