@@ -124,6 +124,7 @@ A host for `entry-server.ts` is not included: the checks use a small test server
 For example `/product/p1` to `/product/p2`, or `/contact` to `/contact?x=1`.
 
 **Sections are kept, not recreated**, so typed text and open panels survive (decided in MAS-108, Q3).
+Exception: if the new URL selects another layout of the page, rule 1 applies.
 The base app does this with a plain `<RouterView />` in `src/App.vue`. Do not add `:key="$route.fullPath"`: it recreates every section and loses typed text.
 
 **A section that depends on the id must watch it**, or it shows the previous data. `ProductDetail.vue` does:
