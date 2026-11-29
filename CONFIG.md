@@ -121,9 +121,15 @@ A host for `entry-server.ts` is not included: the checks use a small test server
 
 ## When the URL changes on the same page
 
-For example `/product/p1` to `/product/p2`, or `/contact` to `/contact?x=1`. This is set in the base app, not in the config.
+For example `/product/p1` to `/product/p2`, or `/contact` to `/contact?x=1`.
 
-| `src/App.vue` | Sections | Typed text after `/contact?x=1` | A section that depends on the id |
-|---|---|---|---|
-| `<RouterView />` (as in `example/generated`) | kept | kept | must watch its prop, as `ProductDetail.vue` does, or it shows the previous id |
-| `<RouterView :key="$route.fullPath" />` | recreated | lost | reloads by itself |
+**Sections are kept, not recreated**, so typed text and open panels survive (decided in MAS-108, Q3).
+The base app does this with a plain `<RouterView />` in `src/App.vue`. Do not add `:key="$route.fullPath"`: it recreates every section and loses typed text.
+
+**A section that depends on the id must watch it**, or it shows the previous data. `ProductDetail.vue` does:
+
+```ts
+watch(() => props.productId, id => id && store.load(id))
+```
+
+Loading in `onMounted` alone is not enough.
