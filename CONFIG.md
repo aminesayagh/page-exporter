@@ -99,3 +99,31 @@ In `bindings`, write `role`, not `role.value`: Vue unwraps it in the template. I
 3. **Give full paths to sections**, for example `@/components/forms/ContactForm.vue`. A missing file makes the build fail and names it.
 4. **Put API results in the config.** The generator fetches nothing.
 5. **Import everything used**, including composables and `useHead`. `definePage` needs no import.
+
+## Base app
+
+The generator writes only `src/pages`, so the app folder must already hold everything else. The server script provides it.
+`example/generated` is a working one: copy it without `src/pages`, `dist` and `typed-router.d.ts`, then replace the sections and stores.
+
+| File | Must do |
+|---|---|
+| `package.json` | Depend on `vue`, `vue-router` 5, `@unhead/vue`, plus `pinia` if stores are used; `vite` and `@vitejs/plugin-vue` to build |
+| `vite.config.ts` | Put `VueRouter()` from `vue-router/vite` **before** `vue()`; map `@` to `src` |
+| `index.html` | Load `src/entry-client.ts`; hold `<!--app-->`, which the server replaces |
+| `src/router/` | Use `routes` from `vue-router/auto-routes`, after the redirects |
+| `src/App.vue` | Hold the header, the footer and a `RouterView` |
+| `src/main.ts`, `src/entry-client.ts`, `src/entry-server.ts` | Create the app, the router, the stores and the head (`useHead` needs one) |
+| `src/components/` | Hold every section the config imports |
+| `src/stores/`, `src/composables/`, `src/lib/`, `src/styles/` | Hold whatever else the sections and pages import |
+
+`typed-router.d.ts` is not needed to build.
+A host for `entry-server.ts` is not included: the checks use a small test server.
+
+## When the URL changes on the same page
+
+For example `/product/p1` to `/product/p2`, or `/contact` to `/contact?x=1`. This is set in the base app, not in the config.
+
+| `src/App.vue` | Sections | Typed text after `/contact?x=1` | A section that depends on the id |
+|---|---|---|---|
+| `<RouterView />` (as in `example/generated`) | kept | kept | must watch its prop, as `ProductDetail.vue` does, or it shows the previous id |
+| `<RouterView :key="$route.fullPath" />` | recreated | lost | reloads by itself |
