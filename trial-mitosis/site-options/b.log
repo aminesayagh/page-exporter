@@ -1,0 +1,21 @@
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 72 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/index.html                          0.25 kB │ gzip:  0.20 kB
+dist/client/assets/SuccessPanel-CdmJ5II8.css    0.03 kB │ gzip:  0.05 kB
+dist/client/assets/Hero-BqOKZmgU.css            0.03 kB │ gzip:  0.05 kB
+dist/client/assets/RichText-Dt_AEiRR.css        0.03 kB │ gzip:  0.05 kB
+dist/client/assets/index-DYylGPIQ.css           0.08 kB │ gzip:  0.09 kB
+dist/client/assets/empty-DtwTawNH.js            0.09 kB │ gzip:  0.10 kB
+dist/client/assets/SuccessPanel-Dg88KUoJ.js     0.19 kB │ gzip:  0.18 kB
+dist/client/assets/RichText-B3O2_iCh.js         0.23 kB │ gzip:  0.21 kB
+dist/client/assets/Hero-CJH0C55y.js             0.30 kB │ gzip:  0.25 kB
+dist/client/assets/about-DdDbYwMD.js            0.73 kB │ gzip:  0.46 kB
+dist/client/assets/ContactForm-BobROMAq.js      0.80 kB │ gzip:  0.50 kB
+dist/client/assets/contact-WlgbCkJq.js          1.19 kB │ gzip:  0.59 kB
+dist/client/assets/pages-CLYQEPY4.js            1.24 kB │ gzip:  0.60 kB
+dist/client/assets/index-nZkX2k7o.js          124.84 kB │ gzip: 48.77 kB
+
+✓ built in 229ms
