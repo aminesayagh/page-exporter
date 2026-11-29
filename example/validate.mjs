@@ -1,4 +1,4 @@
-// node trial-mitosis/validate-complex.mjs   Generate, build both versions, check every case in Chrome.
+// node example/validate.mjs   Generate, build both versions, check every case in Chrome.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -7,8 +7,8 @@ import path from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { chromium } from 'playwright-core'
 
-const complex = true, SRC = 'sites/complex', OUT = 'trial-mitosis/site-complex'
-const gen = (cfg = 'trial-mitosis/complex/config.json', app = OUT) => execFileSync('node', ['trial-mitosis/generate.cjs', cfg, app], { encoding: 'utf8' })
+const complex = true, SRC = 'sites/complex', OUT = 'example/generated'
+const gen = (cfg = 'example/config.json', app = OUT) => execFileSync('node', ['trial-mitosis/generate.cjs', cfg, app], { encoding: 'utf8' })
 const apiLog = []
 const api = http.createServer((q, r) => {
   apiLog.push(`${q.headers['user-agent']?.includes('Chrome') ? 'client' : 'server'} ${q.url}`)
@@ -21,7 +21,7 @@ globalThis.__API_BASE__ = API
 const results = []
 const test = async (id, name, fn) => { try { await fn(); results.push([id, name, 'PASS', '']) } catch (e) { results.push([id, name, 'FAIL', String(e.message).split('\n').slice(0, 12).join(' | ').slice(0, 420)]) } }
 
-execFileSync('node', ['trial-mitosis/complex/make-config.cjs', 'trial-mitosis/complex/config.json']); gen()
+execFileSync('node', ['example/make-config.cjs', 'example/config.json']); gen()
 const apps = {}
 for (const root of [SRC, OUT]) {
   execFileSync('npm', ['run', '-s', 'build', '--', '--logLevel', 'error'], { cwd: root })
@@ -83,7 +83,7 @@ await test(31, 'theme and styles', async () => {
   const st = p => p.evaluate(() => ['.site-header a', '.hero'].map(s => getComputedStyle(document.querySelector(s)).color))
   const { b } = await both('/', undefined, { act: st }); assert.deepEqual(b.act, ['rgb(20, 60, 120)', 'rgb(1, 2, 3)']) })
 await test(32, 'shell kept, config gone', async () => { const { b } = await both('/'); for (const f of ['src/config', 'src/stores/config.ts', 'src/renderer']) assert.ok(!has(f), f); const all = fs.readdirSync(`${OUT}/src`, { recursive: true }).filter(f => /\.(vue|ts)$/.test(f)).map(f => read('src/' + f)).join(); assert.doesNotMatch(all, /useConfigStore|getPageComponents|config\/pages/); assert.ok(b.dom) })
-await test(23, 'missing section: build names it', async () => { fs.cpSync(OUT, 'trial-mitosis/.bad', { recursive: true, filter: f => !/dist/.test(f) }); const c = fs.readFileSync('trial-mitosis/complex/config.json', 'utf8').replace('forms/ContactForm.vue', 'forms/Nope.vue'); fs.writeFileSync('trial-mitosis/.bad.json', c); gen('trial-mitosis/.bad.json', 'trial-mitosis/.bad'); let o = ''; try { execFileSync('npm', ['run', '-s', 'build'], { cwd: 'trial-mitosis/.bad', stdio: 'pipe' }) } catch (e) { o = String(e.stdout) + e.stderr } fs.rmSync('trial-mitosis/.bad', { recursive: true }); fs.rmSync('trial-mitosis/.bad.json'); assert.match(o, /Nope\.vue/); assert.match(o, /contact\.vue/) })
+await test(23, 'missing section: build names it', async () => { fs.cpSync(OUT, 'example/.bad', { recursive: true, filter: f => !/dist/.test(f) }); const c = fs.readFileSync('example/config.json', 'utf8').replace('forms/ContactForm.vue', 'forms/Nope.vue'); fs.writeFileSync('example/.bad.json', c); gen('example/.bad.json', 'example/.bad'); let o = ''; try { execFileSync('npm', ['run', '-s', 'build'], { cwd: 'example/.bad', stdio: 'pipe' }) } catch (e) { o = String(e.stdout) + e.stderr } fs.rmSync('example/.bad', { recursive: true }); fs.rmSync('example/.bad.json'); assert.match(o, /Nope\.vue/); assert.match(o, /contact\.vue/) })
   await test(3, 'one variable, one layout', async () => { const { b } = await both('/product/p1', /Product p1 2 EUR/, { act: (p, go) => go('/product/p22') }); assert.match(text(b.act), /Product p22 3 EUR/); assert.ok(has('src/pages/product/[id].vue')) })
   await test(4, 'one variable, several layouts', async () => { await both('/lamp', /Product lamp/); const { b } = await both('/shoes', /Category/, { act: (p, go) => go('/lamp') }); assert.match(text(b.act), /Product lamp/); assert.match(read('src/pages/[id].vue'), /v-if/) })
   await test(5, 'special id', async () => { await both('/black-friday', /Black Friday \(99\)/); assert.ok(has('src/pages/black-friday.vue')) })
@@ -115,7 +115,7 @@ for (const u of complex ? ['/', '/contact', '/product/p1', '/shoes', '/widgets']
 }
 await test('A', 'awkward text', async () => { const v = await visit(OUT, '/tricky', { act: p => p.textContent('main .rich') }); assert.equal(v.act, '"double" \'single\' & <b> {{ 1 + 1 }} `tick` ${x} \\ é 漢\nline2'); assert.deepEqual(v.problems, []) })
 await test('B', 'same config, same files', async () => { const all = () => fs.readdirSync(OUT + '/src/pages', { recursive: true }).filter(f => f.endsWith('.vue')).sort().map(f => f + read('src/pages/' + f)).join(); const x = all(); gen(); assert.equal(all(), x) })
-await test('C', 'changed config, new result', async () => { const c = JSON.parse(fs.readFileSync('trial-mitosis/complex/config.json')); const k = c.pages.contact.children; k.reverse(); delete c.pages.about; c.pages.promo = JSON.parse(JSON.stringify(c.pages['black-friday']).replace("'black-friday'", "'promo'")); fs.writeFileSync('trial-mitosis/.c.json', JSON.stringify(c)); gen('trial-mitosis/.c.json'); fs.rmSync('trial-mitosis/.c.json'); const p = read('src/pages/contact.vue'); assert.ok(p.indexOf('<ContactForm') < p.indexOf('<Hero')); assert.ok(!has('src/pages/about.vue') && has('src/pages/promo.vue')); execFileSync('npm', ['run', '-s', 'build', '--', '--logLevel', 'error'], { cwd: OUT, stdio: 'pipe' }); gen(); execFileSync('npm', ['run', '-s', 'build', '--', '--logLevel', 'error'], { cwd: OUT, stdio: 'pipe' }) })
+await test('C', 'changed config, new result', async () => { const c = JSON.parse(fs.readFileSync('example/config.json')); const k = c.pages.contact.children; k.reverse(); delete c.pages.about; c.pages.promo = JSON.parse(JSON.stringify(c.pages['black-friday']).replace("'black-friday'", "'promo'")); fs.writeFileSync('example/.c.json', JSON.stringify(c)); gen('example/.c.json'); fs.rmSync('example/.c.json'); const p = read('src/pages/contact.vue'); assert.ok(p.indexOf('<ContactForm') < p.indexOf('<Hero')); assert.ok(!has('src/pages/about.vue') && has('src/pages/promo.vue')); execFileSync('npm', ['run', '-s', 'build', '--', '--logLevel', 'error'], { cwd: OUT, stdio: 'pipe' }); gen(); execFileSync('npm', ['run', '-s', 'build', '--', '--logLevel', 'error'], { cwd: OUT, stdio: 'pipe' }) })
 await browser.close(); api.close(); Object.values(apps).forEach(a => a.server.close())
 for (const r of results.sort((x, y) => parseInt(x[0]) - parseInt(y[0]))) console.log(`${r[2]}  ${String(r[0]).padStart(3)}  ${r[1]}${r[3] ? '\n        ' + r[3] : ''}`)
 console.table(sizes)

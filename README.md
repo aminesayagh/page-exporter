@@ -9,10 +9,10 @@ Turns a JSON config into a public Vue app with one `.vue` page per route.
 | Bundles | Vite |
 
 - `CONFIG.md`: what the config must contain.
-- `sites/static`, `sites/complex`: config-driven example websites, the reference.
-- `trial-mitosis/complex/make-config.cjs`: stands in for the server script.
-- `trial-mitosis/site-complex`: the generated complex website.
-- `trial-mitosis/gen.cjs`, `check.mjs`, `site-composition`, `site-options`: the first trial, on the static website.
+- `trial-mitosis`: what a deployment needs. The generator and its Mitosis install, nothing else.
+- `sites/complex`: the config-driven reference website. `sites/static`: a simpler one, not used by the checks.
+- `example/make-config.cjs`: stands in for the server script.
+- `example/generated`: the generated complex website.
 
     npm install && npm --prefix trial-mitosis install
     npm run generate
